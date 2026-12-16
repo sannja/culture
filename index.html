@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture and Identity · C1 Interactive Practice</title>
+<style>
+/* ============================================================
+   MID-CENTURY MODERN PALETTE
+   ============================================================ */
+:root{
+  --ink:#2d3436;
+  --ink-soft:#5c6467;
+  --cream:#f4f1ea;
+  --paper:#fffdf7;
+  --line:#e0dacb;
+  --mustard:#e8b44a;
+  --sage:#9fbf9a;
+  --rose:#e2a39d;
+  --teal:#7fb0ae;
+  --lav:#b7a6d3;
+  --ok:#5c9a6b;
+  --bad:#c96a5c;
+  --radius:22px;
+}
+
+*{box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  margin:0;
+  font-family:'Montserrat','Avenir Next','Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:60px;
+}
+
+/* decorative background shapes */
+.bg-art{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-art span{position:absolute;display:block;opacity:.35;}
+.bg-art .b1{width:320px;height:320px;border-radius:50%;background:var(--sage);top:12%;left:-160px;}
+.bg-art .b2{width:240px;height:240px;border-radius:50%;background:var(--mustard);bottom:8%;right:-120px;}
+.bg-art .b3{width:160px;height:160px;border-radius:50% 0 50% 0;background:var(--rose);top:55%;left:70%;}
+
+/* ============================================================
+   STICKY TOP BAR
+   ============================================================ */
+.stickywrap{position:sticky;top:0;z-index:30;}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 26px;
+  background:rgba(244,241,234,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  font-size:.72rem;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+.score{
+  font-size:.74rem;font-weight:800;letter-spacing:.08em;
+  background:var(--ink);color:var(--cream);
+  border-radius:999px;padding:6px 16px;
+  transition:background .25s;
+}
+.score.full{background:var(--ok);}
+.progress{height:4px;background:rgba(45,52,54,.08);}
+.progress span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--mustard),var(--sage));
+  transition:width .45s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  max-width:940px;margin:26px auto 0;
+  padding:46px 32px 40px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:28px;
+  box-shadow:0 30px 46px -38px rgba(45,52,54,.85);
+  z-index:1;
+}
+.hero-art{position:absolute;inset:0;pointer-events:none;}
+.hero-art .shape{position:absolute;display:block;}
+.s1{width:190px;height:190px;border-radius:50%;background:var(--mustard);opacity:.5;top:-70px;right:-50px;}
+.s2{width:130px;height:130px;border-radius:50% 50% 0 0;background:var(--teal);opacity:.42;bottom:-14px;left:-34px;transform:rotate(18deg);}
+.s3{width:46px;height:46px;border-radius:50%;background:var(--rose);opacity:.65;top:132px;right:132px;}
+.s4{width:170px;height:22px;border-radius:999px;background:var(--lav);opacity:.55;bottom:34px;right:-40px;transform:rotate(-14deg);}
+.hero-inner{position:relative;z-index:1;}
+.hero h1{
+  margin:0 0 14px;
+  font-size:clamp(2rem,5vw,3rem);
+  font-weight:800;letter-spacing:-.015em;line-height:1.05;
+}
+.lead{max-width:62ch;margin:0;color:var(--ink-soft);font-size:1rem;}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  font-family:inherit;font-size:.74rem;font-weight:800;
+  letter-spacing:.11em;text-transform:uppercase;
+  border-radius:999px;padding:13px 24px;
+  border:2px solid var(--ink);cursor:pointer;
+  background:transparent;color:var(--ink);
+  transition:transform .14s ease,background .2s ease,color .2s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;}
+.btn.primary{background:var(--ink);color:var(--cream);}
+.btn.primary:hover{background:var(--mustard);color:var(--ink);}
+.btn.ghost:hover{background:var(--cream);}
+
+/* ============================================================
+   MAIN LAYOUT + CARDS
+   ============================================================ */
+main{
+  position:relative;z-index:1;
+  max-width:940px;margin:26px auto 0;padding:0 0 40px;
+  display:flex;flex-direction:column;gap:26px;
+}
+.card{
+  position:relative;overflow:hidden;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px 30px 26px;
+  box-shadow:0 22px 36px -32px rgba(45,52,54,.9);
+  --accent:var(--mustard);
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  background:var(--accent);
+}
+.card-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;}
+.num{
+  flex:0 0 auto;width:44px;height:44px;border-radius:14px;
+  background:var(--accent);color:var(--ink);
+  display:grid;place-items:center;
+  font-weight:800;font-size:1.05rem;
+}
+.card h2{
+  margin:0 0 5px;font-size:1.06rem;font-weight:800;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.hint{margin:0;font-size:.88rem;color:var(--ink-soft);}
+.hint em{font-style:normal;font-weight:700;color:var(--ink);background:rgba(45,52,54,.07);padding:1px 6px;border-radius:6px;}
+
+/* ============================================================
+   ITEMS / INPUTS / FEEDBACK
+   ============================================================ */
+.item{padding:15px 0;border-top:1px dashed var(--line);}
+.item:first-child{border-top:none;padding-top:0;}
+
+.prompt{margin:0 0 9px;font-weight:600;font-size:.97rem;}
+.idx{
+  display:inline-grid;place-items:center;
+  width:23px;height:23px;border-radius:50%;
+  background:var(--cream);border:1px solid var(--line);
+  font-size:.7rem;font-weight:800;color:var(--ink-soft);
+  margin-right:9px;vertical-align:middle;
+}
+.sentence{margin:0;font-size:.98rem;line-height:2.15;}
+
+input.answer-input, textarea.answer-input{
+  font-family:inherit;font-size:.95rem;color:var(--ink);
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:10px 14px;
+  width:100%;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+input.answer-input.inline{
+  width:auto;min-width:190px;display:inline-block;
+  margin:0 5px;padding:6px 13px;border-radius:10px;
+}
+textarea.answer-input{resize:vertical;min-height:64px;line-height:1.5;}
+input.answer-input:focus, textarea.answer-input:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(232,180,74,.20);
+}
+input.ok, textarea.ok{border-color:var(--ok);background:#f2f8f3;}
+input.bad, textarea.bad{border-color:var(--bad);background:#fdf3f1;}
+
+.fb{margin:7px 0 0;font-size:.84rem;min-height:1.05em;}
+.fb.ok{color:var(--ok);font-weight:700;}
+.fb.bad{color:var(--bad);}
+.fb.neutral{color:var(--ink-soft);font-style:italic;}
+.key{
+  font-style:normal;font-weight:700;color:var(--ink);
+  background:rgba(232,180,74,.28);
+  padding:2px 8px;border-radius:8px;
+  border-bottom:2px solid var(--mustard);
+}
+
+/* ============================================================
+   WORD BANK
+   ============================================================ */
+.bank-title{
+  margin:0 0 8px;font-size:.7rem;font-weight:800;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+}
+.bank{
+  display:flex;flex-wrap:wrap;gap:9px;
+  padding:15px;margin-bottom:20px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.chip{
+  font-family:inherit;font-size:.82rem;font-weight:600;
+  background:var(--paper);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:999px;
+  padding:7px 15px;cursor:pointer;
+  transition:background .16s,transform .12s,border-color .16s;
+}
+.chip:hover{background:var(--mustard);border-color:var(--mustard);transform:translateY(-2px);}
+.chip:active{transform:translateY(0);}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+.table-wrap{
+  overflow-x:auto;border-radius:16px;border:1px solid var(--line);
+  margin-bottom:22px;
+}
+table{width:100%;border-collapse:collapse;min-width:600px;}
+thead th{
+  background:var(--ink);color:var(--cream);
+  font-size:.7rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;text-align:left;
+  padding:13px 18px;
+}
+tbody td{
+  padding:12px 18px;border-top:1px solid var(--line);
+  vertical-align:top;font-size:.93rem;
+}
+tbody tr:nth-child(even){background:rgba(244,241,234,.55);}
+tbody td input{width:100%;min-width:130px;}
+.fixed-cell{display:inline-block;padding:10px 0;font-weight:600;}
+.cell-fb{font-size:.72rem;margin-top:5px;min-height:0;}
+
+/* ============================================================
+   MODEL ANSWERS
+   ============================================================ */
+.model{
+  display:none;
+  margin:10px 0 0;padding:11px 16px;
+  background:var(--cream);
+  border-left:4px solid var(--accent);
+  border-radius:0 12px 12px 0;
+  font-size:.9rem;color:var(--ink-soft);
+}
+.model strong{color:var(--ink);}
+#ex4.show-models .model{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+.actions{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  margin-top:22px;padding-top:20px;border-top:1px solid var(--line);
+}
+.result{font-size:.8rem;font-weight:800;letter-spacing:.06em;color:var(--ink-soft);}
+
+/* ============================================================
+   CLOSING ILLUSTRATION + QUOTE
+   ============================================================ */
+.closing {
+  position: relative;
+  z-index: 1;
+  max-width: 940px;
+  margin: 8px auto 34px;
+  padding: 0 30px;
+  text-align: center;
+}
+.closing-art {
+  display: block;
+  margin: 0 auto 18px;
+  width: 240px;
+  max-width: 72%;
+  height: auto;
+}
+.closing-phrase {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: var(--ink);
+}
+.closing-sub {
+  margin: 0;
+  font-size: .84rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.closing-quote {
+  margin: 26px auto 0;
+  max-width: 560px;
+  padding: 18px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--mustard);
+  border-radius: 0 16px 16px 0;
+  text-align: left;
+  box-shadow: 0 18px 30px -26px rgba(45,52,54,.85);
+}
+.closing-quote p {
+  margin: 0 0 10px;
+  font-size: .98rem;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.closing-quote cite {
+  display: block;
+  font-size: .78rem;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:640px){
+  .hero{padding:34px 22px 30px;border-radius:22px;margin:18px 14px 0;}
+  main{padding:0 14px 30px;}
+  .card{padding:22px 20px;}
+  .card-head{gap:12px;}
+  .num{width:38px;height:38px;font-size:.95rem;}
+  input.answer-input.inline{min-width:150px;}
+  .topbar{padding:10px 16px;}
+  .btn{padding:11px 18px;font-size:.7rem;}
+  .closing { margin-bottom: 26px; padding: 0 20px; }
+  .closing-phrase { font-size: 1rem; }
+  .closing-quote { padding: 14px 18px; margin-top: 20px; }
+  .closing-quote p { font-size: .92rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-art" aria-hidden="true">
+  <span class="b1"></span>
+  <span class="b2"></span>
+  <span class="b3"></span>
+</div>
+
+<!-- ================= STICKY BAR ================= -->
+<div class="stickywrap">
+  <div class="topbar">
+    <span class="brand">Culture &amp; Identity · C1</span>
+    <span class="score" id="scoreChip">0 / 23</span>
+  </div>
+  <div class="progress"><span id="barFill"></span></div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <span class="shape s3"></span>
+    <span class="shape s4"></span>
+  </div>
+  <div class="hero-inner">
+    <h1>Culture and Identity</h1>
+    <p class="lead">
+      Four interactive exercises: cleft sentences, vocabulary in context, word building
+      and useful structures. Type your answer, press <strong>Check answers</strong> and
+      compare it with the key. You can try again as many times as you like.
+    </p>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main>
+
+  <!-- ---------- EXERCISE 1 ---------- -->
+  <section class="card" id="ex1" style="--accent:var(--mustard)">
+    <div class="card-head">
+      <span class="num">1</span>
+      <div>
+        <h2>Cleft Sentences</h2>
+        <p class="hint">Transform the sentences using cleft structures:
+          <em>It was… who/that…</em> or <em>What… is…</em>.</p>
+      </div>
+    </div>
+    <div class="items" id="ex1-items" data-generated></div>
+    <div class="actions">
+      <button class="btn primary" data-check="1">Check answers</button>
+      <button class="btn ghost" data-reset="1">Reset</button>
+      <span class="result" id="ex1-result"></span>
+    </div>
+  </section>
+
+  <!-- ---------- EXERCISE 2 ---------- -->
+  <section class="card" id="ex2" style="--accent:var(--teal)">
+    <div class="card-head">
+      <span class="num">2</span>
+      <div>
+        <h2>Vocabulary in Context</h2>
+        <p class="hint">Complete the sentences with the words from the word bank.
+          Click a word to drop it into the next empty gap.</p>
+      </div>
+    </div>
+    <p class="bank-title">Word bank</p>
+    <div class="bank" id="wordBank" data-generated></div>
+    <div class="items" id="ex2-items" data-generated></div>
+    <div class="actions">
+      <button class="btn primary" data-check="2">Check answers</button>
+      <button class="btn ghost" data-reset="2">Reset</button>
+      <span class="result" id="ex2-result"></span>
+    </div>
+  </section>
+
+  <!-- ---------- EXERCISE 3 ---------- -->
+  <section class="card" id="ex3" style="--accent:var(--rose)">
+    <div class="card-head">
+      <span class="num">3</span>
+      <div>
+        <h2>Word Building</h2>
+        <p class="hint">Complete the table with the missing forms, then use the correct
+          form in the sentences below.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Noun</th><th>Verb</th><th>Adjective</th></tr>
+        </thead>
+        <tbody id="ex3-table" data-generated></tbody>
+      </table>
+    </div>
+    <div class="items" id="ex3-sentences" data-generated></div>
+    <div class="actions">
+      <button class="btn primary" data-check="3">Check answers</button>
+      <button class="btn ghost" data-reset="3">Reset</button>
+      <span class="result" id="ex3-result"></span>
+    </div>
+  </section>
+
+  <!-- ---------- EXERCISE 4 ---------- -->
+  <section class="card" id="ex4" style="--accent:var(--lav)">
+    <div class="card-head">
+      <span class="num">4</span>
+      <div>
+        <h2>Useful Structures</h2>
+        <p class="hint">Complete the prompts with your own ideas about culture and
+          identity. There is no single correct answer — compare with the models afterwards.</p>
+      </div>
+    </div>
+    <div class="items" id="ex4-items" data-generated></div>
+    <div class="actions">
+      <button class="btn primary" id="modelBtn">Show model answers</button>
+      <button class="btn ghost" data-reset="4">Reset</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing">
+  <svg class="closing-art" viewBox="0 0 240 140"
+       xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Four figures holding hands under a heart">
+    <ellipse cx="120" cy="70" rx="100" ry="55" fill="#fffdf7"/>
+    <line x1="69" y1="95" x2="91" y2="95" stroke="#2d3436" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+    <line x1="109" y1="95" x2="131" y2="95" stroke="#2d3436" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+    <line x1="149" y1="95" x2="171" y2="95" stroke="#2d3436" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+    <circle cx="60" cy="70" r="9" fill="#e8b44a"/>
+    <rect x="51" y="81" width="18" height="31" rx="9" fill="#e8b44a"/>
+    <circle cx="100" cy="70" r="9" fill="#9fbf9a"/>
+    <rect x="91" y="81" width="18" height="31" rx="9" fill="#9fbf9a"/>
+    <circle cx="140" cy="70" r="9" fill="#e2a39d"/>
+    <rect x="131" y="81" width="18" height="31" rx="9" fill="#e2a39d"/>
+    <circle cx="180" cy="70" r="9" fill="#7fb0ae"/>
+    <rect x="171" y="81" width="18" height="31" rx="9" fill="#7fb0ae"/>
+    <path d="M120 55 C120 55, 100 44, 100 33 C100 26, 106 23, 111 25 C115 26, 118 29, 120 32 C122 29, 125 26, 129 25 C134 23, 140 26, 140 33 C140 44, 120 55, 120 55 Z" fill="#c96a5c"/>
+    <circle cx="34" cy="48" r="3" fill="#e8b44a" opacity="0.7"/>
+    <circle cx="208" cy="44" r="3.5" fill="#b7a6d3" opacity="0.7"/>
+    <circle cx="222" cy="82" r="2.5" fill="#7fb0ae" opacity="0.6"/>
+    <circle cx="16" cy="86" r="2.5" fill="#e2a39d" opacity="0.6"/>
+    <circle cx="48" cy="28" r="2" fill="#b7a6d3" opacity="0.6"/>
+    <circle cx="196" cy="30" r="2" fill="#e8b44a" opacity="0.6"/>
+  </svg>
+  <p class="closing-phrase">Different roots, the same sky.</p>
+  <p class="closing-sub">Разные корни — одно небо.</p>
+
+  <blockquote class="closing-quote">
+    <p>“Always remember that you are absolutely unique. Just like everyone else.”</p>
+    <cite>— Margaret Mead</cite>
+  </blockquote>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     HELPERS
+     ============================================================ */
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // normalise for exact comparison
+  function norm(s) {
+    return String(s)
+      .toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[.!?,;:]+$/, '');
+  }
+
+  function exactMatch(value, accept) {
+    var v = norm(value);
+    return accept.some(function (a) { return norm(a) === v; });
+  }
+
+  // substring-group matching: every group must be satisfied by at least one alternative
+  function groupsMatch(value, groups) {
+    var u = ' ' + String(value).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim() + ' ';
+    return groups.every(function (group) {
+      return group.some(function (alt) {
+        var a = ' ' + alt.toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim() + ' ';
+        return u.indexOf(a) !== -1;
+      });
+    });
+  }
+
+  /* ============================================================
+     DATA
+     ============================================================ */
+  var EX1 = [
+    {
+      prompt: 'The elders taught the children traditional songs.',
+      canonical: 'It was the elders who taught the children traditional songs.',
+      groups: [
+        ['it was the elders', 'it were the elders'],
+        ['who taught', 'that taught'],
+        ['traditional songs']
+      ]
+    },
+    {
+      prompt: 'The nomadic lifestyle is the most fascinating aspect of their culture.',
+      canonical: 'What fascinates us most is the nomadic lifestyle.',
+      groups: [
+        ['what fascinates', 'what is most fascinating', 'it is the nomadic lifestyle that', 'the most fascinating thing'],
+        ['nomadic lifestyle']
+      ]
+    },
+    {
+      prompt: 'We cannot deny that migration changes identities.',
+      canonical: 'What cannot be denied is that migration changes identities.',
+      groups: [
+        ['what cannot be denied', "what can't be denied"],
+        ['migration changes identities', 'migration changes our identities']
+      ]
+    }
+  ];
+
+  // Слова сразу в нужной грамматической форме
+  var WORD_BANK = [
+    'endure', 'superficial', 'insular', 'called into question',
+    'come to terms with', 'take for granted', 'traced', 'within earshot'
+  ];
+
+  var EX2 = [
+    { text: "We often ______________ our parents' sacrifices because we don't see the struggle.",
+      accept: ['take for granted'], canonical: 'take for granted' },
+    { text: "The community's ______________ attitude made it hard for newcomers to feel welcome.",
+      accept: ['insular'], canonical: 'insular' },
+    { text: 'He had to ______________ the fact that his cultural roots were not as authentic as he thought.',
+      accept: ['come to terms with'], canonical: 'come to terms with' },
+    { text: 'It was only a ______________ resemblance\u2014they looked alike but had nothing else in common.',
+      accept: ['superficial'], canonical: 'superficial' },
+    { text: "She ______________ her family's history back to the 18th century.",
+      accept: ['traced'], canonical: 'traced' },
+    { text: 'The experience was an ______________ ordeal that tested her resilience.',
+      accept: ['endure'], canonical: 'endure' },
+    { text: 'Their findings ______________ the assumptions previous researchers had made.',
+      accept: ['called into question'], canonical: 'called into question' },
+    { text: 'I stayed ______________ of my mother just in case she needed me.',
+      accept: ['within earshot'], canonical: 'within earshot' }
+  ];
+
+  var EX3_TABLE = [
+    [
+      { t: 'b', accept: ['migration', 'migrant'], canonical: 'migration' },
+      { t: 'f', text: 'migrate' },
+      { t: 'b', accept: ['migratory', 'migrant'], canonical: 'migratory' }
+    ],
+    [
+      { t: 'b', accept: ['tradition'], canonical: 'tradition' },
+      { t: 'b', accept: ['traditionalise', 'traditionalize'], canonical: 'traditionalise' },
+      { t: 'f', text: 'traditional' }
+    ],
+    [
+      { t: 'f', text: 'autonomy' },
+      { t: 'f', text: '—' },
+      { t: 'b', accept: ['autonomous'], canonical: 'autonomous' }
+    ],
+    [
+      { t: 'f', text: 'commerce' },
+      { t: 'f', text: '—' },
+      { t: 'b', accept: ['commercial'], canonical: 'commercial' }
+    ],
+    [
+      { t: 'b', accept: ['retention'], canonical: 'retention' },
+      { t: 'f', text: 'retain' },
+      { t: 'b', accept: ['retentive', 'retaining'], canonical: 'retentive' }
+    ]
+  ];
+
+  var EX3_SENTENCES = [
+    { text: 'The ______________ of cultural traditions is essential for identity preservation.',
+      accept: ['retention'], canonical: 'retention' },
+    { text: 'Many ______________ communities maintain strong ties to their homeland.',
+      accept: ['migrant', 'migratory'], canonical: 'migrant' },
+    { text: '______________ was an inevitable result of globalization.',
+      accept: ['migration'], canonical: 'Migration' },
+    { text: 'The region was given greater ______________ after the peace agreement.',
+      accept: ['autonomy'], canonical: 'autonomy' }
+  ];
+
+  var EX4 = [
+    { prompt: 'If we had to describe our culture, the first thing that comes to mind is…',
+      model: 'If we had to describe our culture, the first thing that comes to mind is our love of storytelling.' },
+    { prompt: 'One thing led to another, and before we knew it…',
+      model: 'One thing led to another, and before we knew it, we were learning traditional dances from our grandmother.' },
+    { prompt: "With one thing and another, we didn't have time to…",
+      model: "With one thing and another, we didn't have time to visit our relatives during the festival." },
+    { prompt: 'The sort of thing that…',
+      model: 'The sort of thing that brings cultures together is shared food traditions.' }
+  ];
+
+  /* ============================================================
+     REGISTRY OF CHECKABLE ITEMS
+     ============================================================ */
+  var registry = [];
+
+  function register(entry) {
+    entry.status = null;
+    registry.push(entry);
+  }
+
+  /* ============================================================
+     RENDER: EXERCISE 1
+     ============================================================ */
+  (function renderEx1() {
+    var container = document.getElementById('ex1-items');
+    EX1.forEach(function (item, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      var p = document.createElement('p');
+      p.className = 'prompt';
+      p.innerHTML = '<span class="idx">' + (i + 1) + '</span>' + escapeHtml(item.prompt);
+
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'answer-input';
+      input.placeholder = 'Write the cleft version…';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.dataset.ex = '1';
+      input.setAttribute('aria-label', 'Cleft sentence ' + (i + 1));
+
+      var fb = document.createElement('p');
+      fb.className = 'fb';
+      fb.setAttribute('aria-live', 'polite');
+
+      wrap.appendChild(p);
+      wrap.appendChild(input);
+      wrap.appendChild(fb);
+      container.appendChild(wrap);
+
+      register({
+        ex: 1, input: input, fb: fb, compact: false,
+        canonical: item.canonical,
+        checker: function (v) { return groupsMatch(v, item.groups); }
+      });
+    });
+  })();
+
+  /* ============================================================
+     RENDER: WORD BANK + EXERCISE 2
+     ============================================================ */
+  (function renderWordBank() {
+    var bank = document.getElementById('wordBank');
+    WORD_BANK.forEach(function (word) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = word;
+      bank.appendChild(chip);
+    });
+  })();
+
+  function buildSentence(text, exNumber, label) {
+    var p = document.createElement('p');
+    p.className = 'sentence';
+    var parts = String(text).split(/_{3,}/);
+    parts.forEach(function (part, k) {
+      if (k > 0) {
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'answer-input inline';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.dataset.ex = String(exNumber);
+        input.setAttribute('aria-label', label + ' — gap ' + k);
+        p.appendChild(input);
+      }
+      p.appendChild(document.createTextNode(part));
+    });
+    return p;
+  }
+
+  (function renderEx2() {
+    var container = document.getElementById('ex2-items');
+    EX2.forEach(function (item, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      var p = buildSentence(item.text, 2, 'Sentence ' + (i + 1));
+      var index = document.createElement('span');
+      index.className = 'idx';
+      index.textContent = String(i + 1);
+      p.insertBefore(index, p.firstChild);
+
+      var input = p.querySelector('input');
+
+      var fb = document.createElement('p');
+      fb.className = 'fb';
+      fb.setAttribute('aria-live', 'polite');
+
+      wrap.appendChild(p);
+      wrap.appendChild(fb);
+      container.appendChild(wrap);
+
+      register({
+        ex: 2, input: input, fb: fb, compact: false,
+        canonical: item.canonical,
+        checker: function (v) { return exactMatch(v, item.accept); }
+      });
+    });
+  })();
+
+  /* ============================================================
+     RENDER: EXERCISE 3 (table + sentences)
+     ============================================================ */
+  (function renderEx3Table() {
+    var tbody = document.getElementById('ex3-table');
+    EX3_TABLE.forEach(function (row) {
+      var tr = document.createElement('tr');
+      row.forEach(function (cell) {
+        var td = document.createElement('td');
+        if (cell.t === 'f') {
+          var span = document.createElement('span');
+          span.className = 'fixed-cell';
+          span.textContent = cell.text;
+          td.appendChild(span);
+        } else {
+          var input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'answer-input';
+          input.autocomplete = 'off';
+          input.spellcheck = false;
+          input.dataset.ex = '3';
+          input.setAttribute('aria-label', 'Missing word form');
+
+          var fb = document.createElement('div');
+          fb.className = 'fb cell-fb';
+          fb.setAttribute('aria-live', 'polite');
+
+          td.appendChild(input);
+          td.appendChild(fb);
+
+          register({
+            ex: 3, input: input, fb: fb, compact: true,
+            canonical: cell.canonical,
+            checker: function (v) { return exactMatch(v, cell.accept); }
+          });
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  })();
+
+  (function renderEx3Sentences() {
+    var container = document.getElementById('ex3-sentences');
+    EX3_SENTENCES.forEach(function (item, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      var p = buildSentence(item.text, 3, 'Sentence ' + (i + 1));
+      var index = document.createElement('span');
+      index.className = 'idx';
+      index.textContent = String(i + 1);
+      p.insertBefore(index, p.firstChild);
+
+      var input = p.querySelector('input');
+
+      var fb = document.createElement('p');
+      fb.className = 'fb';
+      fb.setAttribute('aria-live', 'polite');
+
+      wrap.appendChild(p);
+      wrap.appendChild(fb);
+      container.appendChild(wrap);
+
+      register({
+        ex: 3, input: input, fb: fb, compact: false,
+        canonical: item.canonical,
+        checker: function (v) { return exactMatch(v, item.accept); }
+      });
+    });
+  })();
+
+  /* ============================================================
+     RENDER: EXERCISE 4
+     ============================================================ */
+  (function renderEx4() {
+    var container = document.getElementById('ex4-items');
+    EX4.forEach(function (item, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      var p = document.createElement('p');
+      p.className = 'prompt';
+      p.innerHTML = '<span class="idx">' + (i + 1) + '</span>' + escapeHtml(item.prompt);
+
+      var ta = document.createElement('textarea');
+      ta.className = 'answer-input';
+      ta.rows = 2;
+      ta.placeholder = 'Continue the idea in one or two sentences…';
+      ta.setAttribute('aria-label', 'Prompt ' + (i + 1));
+
+      var model = document.createElement('p');
+      model.className = 'model';
+      model.innerHTML = '<strong>Model answer:</strong> ' + escapeHtml(item.model);
+
+      wrap.appendChild(p);
+      wrap.appendChild(ta);
+      wrap.appendChild(model);
+      container.appendChild(wrap);
+    });
+  })();
+
+  /* ============================================================
+     CHECKING
+     ============================================================ */
+  function checkExercise(n) {
+    var correct = 0;
+    var total = 0;
+
+    registry.forEach(function (r) {
+      if (r.ex !== n) return;
+      total++;
+
+      var val = r.input.value.trim();
+      r.fb.className = 'fb' + (r.compact ? ' cell-fb' : '');
+      r.input.classList.remove('ok', 'bad');
+
+      if (!val) {
+        r.status = null;
+        r.fb.textContent = 'Write your answer first.';
+        r.fb.classList.add('neutral');
+        return;
+      }
+
+      if (r.checker(val)) {
+        correct++;
+        r.status = 'ok';
+        r.input.classList.add('ok');
+        r.fb.textContent = '✓ Correct';
+        r.fb.classList.add('ok');
+      } else {
+        r.status = 'bad';
+        r.input.classList.add('bad');
+        r.fb.innerHTML = (r.compact ? '✗ ' : '✗ Not quite. Suggested answer: ')
+          + '<span class="key">' + escapeHtml(r.canonical) + '</span>';
+        r.fb.classList.add('bad');
+      }
+    });
+
+    var resultEl = document.getElementById('ex' + n + '-result');
+    if (resultEl) {
+      resultEl.textContent = 'Score: ' + correct + ' / ' + total;
+    }
+
+    updateScore();
+  }
+
+  function resetExercise(n) {
+    registry.forEach(function (r) {
+      if (r.ex !== n) return;
+      r.input.value = '';
+      r.input.classList.remove('ok', 'bad');
+      r.status = null;
+      r.fb.textContent = '';
+      r.fb.className = 'fb' + (r.compact ? ' cell-fb' : '');
+    });
+
+    var resultEl = document.getElementById('ex' + n + '-result');
+    if (resultEl) resultEl.textContent = '';
+
+    if (n === 4) {
+      document.querySelectorAll('#ex4 textarea').forEach(function (ta) { ta.value = ''; });
+      var sec = document.getElementById('ex4');
+      sec.classList.remove('show-models');
+      document.getElementById('modelBtn').textContent = 'Show model answers';
+    }
+
+    updateScore();
+  }
+
+  function updateScore() {
+    var ok = registry.filter(function (r) { return r.status === 'ok'; }).length;
+    var total = registry.length;
+
+    var chip = document.getElementById('scoreChip');
+    chip.textContent = ok + ' / ' + total;
+    chip.classList.toggle('full', ok === total && total > 0);
+
+    var fill = document.getElementById('barFill');
+    fill.style.width = (total ? (ok / total) * 100 : 0) + '%';
+  }
+
+  /* ============================================================
+     EVENTS
+     ============================================================ */
+  document.addEventListener('click', function (e) {
+    var checkBtn = e.target.closest('[data-check]');
+    if (checkBtn) {
+      checkExercise(Number(checkBtn.dataset.check));
+      return;
+    }
+    var resetBtn = e.target.closest('[data-reset]');
+    if (resetBtn) {
+      resetExercise(Number(resetBtn.dataset.reset));
+    }
+  });
+
+  // Enter inside an input checks the whole exercise
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches('input.answer-input')) {
+      e.preventDefault();
+      checkExercise(Number(e.target.dataset.ex));
+    }
+  });
+
+  // Click a word-bank chip → drop the word into the next empty gap
+  document.getElementById('wordBank').addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+
+    var inputs = registry
+      .filter(function (r) { return r.ex === 2; })
+      .map(function (r) { return r.input; });
+
+    var active = document.activeElement;
+    var target = null;
+
+    if (inputs.indexOf(active) !== -1 && !active.value.trim()) {
+      target = active;
+    } else {
+      target = inputs.find(function (i) { return !i.value.trim(); });
+    }
+    if (!target) {
+      target = inputs.indexOf(active) !== -1 ? active : inputs[inputs.length - 1];
+    }
+
+    target.value = chip.textContent;
+    target.classList.remove('ok', 'bad');
+    target.focus();
+  });
+
+  // Exercise 4 model answers
+  document.getElementById('modelBtn').addEventListener('click', function () {
+    var sec = document.getElementById('ex4');
+    sec.classList.toggle('show-models');
+    this.textContent = sec.classList.contains('show-models')
+      ? 'Hide model answers'
+      : 'Show model answers';
+  });
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  updateScore();
+
+})();
+</script>
+</body>
+</html>
